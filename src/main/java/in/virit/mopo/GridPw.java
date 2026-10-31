@@ -115,7 +115,7 @@ public class GridPw {
                     var rowsInDom = grid._getRenderedRows();
                     var rows = Array.from(rowsInDom).filter((row) => { return row.index >= firstRowIndex && row.index <= lastRowIndex;});
                     var row = rows[0];
-                    grid.activeItem = row._item;
+                    grid.$connector.doSelection([row._item], true);
                 }
                 """.formatted(rowIndex);
         root.elementHandle().evaluate(script);
@@ -196,8 +196,11 @@ public class GridPw {
             String slot = root.locator("vaadin-grid-cell-content")
                     .filter(new Locator.FilterOptions().setHasText(headerText))
                     .getAttribute("slot");
-            String substring = slot.substring(slot.lastIndexOf("-") + 1);
-            int cellIndex = Integer.parseInt(substring);
+            int cellIndex = (Integer) root.evaluate("""
+                    (g, slot) => {
+                        const th = g.shadowRoot.querySelector(`#header slot[name='${slot}']`).closest('th');
+                        return Array.from(th.parentElement.children).indexOf(th);
+                    }""", slot);
             return getCell(cellIndex);
         }
 

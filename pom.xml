@@ -76,7 +76,7 @@
         <dependency>
             <groupId>com.microsoft.playwright</groupId>
             <artifactId>playwright</artifactId>
-            <version>1.56.0</version> <!-- Check the latest version via https://playwright.dev -->
+            <version>1.65.1</version> <!-- Check the latest version via https://playwright.dev -->
         </dependency>
 
         <dependency>
